@@ -1,0 +1,3 @@
+[submodule "app/soldevlabs"]
+	path = app/soldevlabs
+	url = https://github.com/SiroSanjaya/soldevlabs.git
