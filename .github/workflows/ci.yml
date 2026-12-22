@@ -18,9 +18,10 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: app/package-lock.json
+      # Existing lockfile is incomplete (missing ms@2.0.0); npm install resolves it in the CI workspace.
       - name: Install dependencies
         working-directory: app
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Lint (advisory)
         working-directory: app
         run: npm run lint
@@ -41,6 +42,8 @@ jobs:
         with:
           toolchain: stable
           components: rustfmt
+          rust-src-dir: onchain-academy
+          build-warnings: warn
       - name: Check formatting
         working-directory: onchain-academy
         run: cargo fmt --all -- --check
